@@ -1,10 +1,14 @@
+import os
 from fastapi import FastAPI, File, UploadFile, Form, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 import vertexai
 from vertexai.generative_models import GenerativeModel, Part
+from dotenv import load_dotenv
 import json
+
+load_dotenv()
 
 app = FastAPI()
 
@@ -28,8 +32,12 @@ app.add_middleware(
 )
 
 # --- GCP AYARLARI ---
-PROJECT_ID = "yemekkalorianaliz"
-LOCATION = "us-central1"
+PROJECT_ID = os.getenv("GOOGLE_CLOUD_PROJECT", "yemekkalorianaliz")
+LOCATION = os.getenv("GOOGLE_CLOUD_LOCATION", "us-central1")
+
+service_account_path = os.getenv("GOOGLE_APPLICATION_CREDENTIALS")
+if service_account_path:
+    os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = service_account_path
 
 vertexai.init(project=PROJECT_ID, location=LOCATION)
 model = GenerativeModel("gemini-2.5-flash")

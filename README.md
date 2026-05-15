@@ -18,8 +18,22 @@ Bu proje, FastAPI backend ile React/Vite frontend'i tek bir monolitik uygulama a
 
 - `service-account.json` dosyasını public repository'e eklemeyin.
 - `service-account.example.json` dosyasını çoğaltıp kendi kimlik bilgilerinizi `service-account.json` olarak yerel makinenize kaydedin.
+- `GOOGLE_APPLICATION_CREDENTIALS`, `GOOGLE_CLOUD_PROJECT` ve `GOOGLE_CLOUD_LOCATION` değerlerini `.env` dosyasında tutun.
+- `.env` dosyası asla repoya eklenmemelidir.
 - `frontend/dist/` klasörü build çıktısıdır ve kaynak kontrolüne dahil edilmemelidir.
 - `frontend/node_modules/` veya `__pycache__/` gibi üretim dışı klasörler repoya dahil edilmemelidir.
+
+## Ortam Değişkenleri (.env)
+
+Proje kök dizinine bir `.env` dosyası ekleyin ve aşağıdaki değerleri ayarlayın:
+
+```env
+GOOGLE_APPLICATION_CREDENTIALS=service-account.json
+GOOGLE_CLOUD_PROJECT=your-project-id
+GOOGLE_CLOUD_LOCATION=us-central1
+```
+
+Ardından `.env.example` dosyasına bakarak gerçek değerlerinizi girin.
 
 ## Geliştirme Ortamında Çalıştırma
 

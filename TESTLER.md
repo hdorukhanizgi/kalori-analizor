@@ -51,6 +51,7 @@ curl -X POST "http://localhost:8080/analyze-food/" \
 - Eğer GCP erişim hatası alırsanız:
   - Yerel `service-account.json` dosyanızın doğru olduğundan emin olun.
   - `GOOGLE_APPLICATION_CREDENTIALS` ortam değişkeni ayarlıysa doğru dosya yolunu gösterdiğinden emin olun.
+  - Gerekirse `.env` dosyanızdaki `GOOGLE_APPLICATION_CREDENTIALS`, `GOOGLE_CLOUD_PROJECT` ve `GOOGLE_CLOUD_LOCATION` değerlerini kontrol edin.
 
 - Eğer Vertex AI yanıtı parse edilmezse:
   - Backend loglarında `AI yanıtı JSON formatında değil` hatasını kontrol edin.
