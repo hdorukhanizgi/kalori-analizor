@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.env
+.env*
+venv/
+.env/
+.pytest_cache/
+service-account.json
+
+# VS Code
+.vscode/
+
+# Docker context
+.dockerignore
+
+# Frontend build / dependencies
+frontend/node_modules/
+frontend/dist/
+frontend/.env*
+
+# OS files
+.DS_Store
+Thumbs.db
